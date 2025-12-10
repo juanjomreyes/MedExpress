@@ -1,0 +1,92 @@
+[
+  {
+    "questionId": "genovian-pear-1",
+    "question": "Name",
+    "questionType": "FREE_TEXT",
+    "mandatory": true
+  },
+  {
+    "questionId": "genovian-pear-2",
+    "question": "Date of birth",
+    "questionType": "FREE_TEXT",
+    "mandatory": true
+  },
+  {
+    "questionId": "genovian-pear-3",
+    "question": "Sex at birth",
+    "questionType": "SELECT_SINGLE_VALUE",
+    "choices": ["Male", "Female"],
+    "mandatory": true
+  },
+  {
+    "questionId": "genovian-pear-4",
+    "question": "Gender",
+    "questionType": "FREE_TEXT",
+    "mandatory": false
+  },
+  {
+    "questionId": "genovian-pear-5",
+    "question": "Weight (kg)",
+    "questionType": "INT_NUMBER",
+    "mandatory": false,
+    "lowerLimit": 40,
+    "upperLimit": 150,
+    "rejectionMessage": "Weight is not within the limits recommended for the medication"
+  },
+  {
+    "questionId": "genovian-pear-6",
+    "question": "Height (cm)",
+    "questionType": "INT_NUMBER",
+    "mandatory": false
+  },
+  {
+    "questionId": "genovian-pear-7",
+    "question": "Currently on any medication?",
+    "questionType": "SELECT_SINGLE_VALUE",
+    "choices": ["Yes", "No"],
+    "mandatory": true,
+    "subQuestions": [
+      {
+        "questionId": "genovian-pear-7.1",
+        "question": "If yes, please indicate them",
+        "questionType": "FREE_TEXT",
+        "mandatoryForOptions": ["Yes"]
+      }
+    ]
+  },
+  {
+    "questionId": "genovian-pear-8",
+    "question": "Allergies",
+    "questionType": "SELECT_MULTIPLE_VALUES",
+    "choices": ["Penicillin", "Aspirin", "Ibuprofen", "Other"],
+    "mandatory": true,
+    "subQuestions": [
+      {
+        "questionId": "genovian-pear-8.1",
+        "question": "If other, please indicate them",
+        "questionType": "FREE_TEXT",
+        "mandatoryForOptions": ["Other"]
+      }
+    ],
+    "answersToReject": ["Aspirin", "Ibuprofen"],
+    "rejectionMessage": "Medication cannot be prescribed due to the patient's allergies"
+  },
+  {
+    "questionId": "genovian-pear-9",
+    "question": "Have you taken the medicine in the past?",
+    "questionType": "SELECT_SINGLE_VALUE",
+    "choices": ["Yes", "No"],
+    "mandatory": true,
+    "subQuestions": [
+      {
+        "questionId": "genovian-pear-9.1",
+        "question": "If yes, did you have an adverse reaction to it?",
+        "questionType": "SELECT_SINGLE_VALUE",
+        "choices": ["Yes", "No"],
+        "mandatoryForOptions": ["Yes"],
+        "answersToReject": ["Yes"],
+        "rejectionMessage": "Medication cannot be prescribed due to previous adverse effects to it"
+      }
+    ]
+  }
+]

@@ -1,0 +1,7 @@
+[{
+  "questionId": "question-1",
+  "question": "question",
+  "questionType": "FREE_TEXT",
+  "choices": ["Yes"],
+  "mandatory": false
+}]

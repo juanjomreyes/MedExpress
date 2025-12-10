@@ -1,0 +1,7 @@
+[{
+  "questionId": "question-1",
+  "question": "question",
+  "questionType": "INT_NUMBER",
+  "upperLimit": 1,
+  "mandatory": false
+}]

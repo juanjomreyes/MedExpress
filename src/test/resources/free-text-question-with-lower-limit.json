@@ -1,0 +1,7 @@
+[{
+  "questionId": "question-1",
+  "question": "question",
+  "questionType": "FREE_TEXT",
+  "lowerLimit": 1,
+  "mandatory": false
+}]
