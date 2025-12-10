@@ -24,15 +24,15 @@ I have sued Java 11, as it is the version of Java I have been using during the l
 I have used Spring Boot, as I am familiar with it, and I have used Swagger UI as I have some experience with it,
 and it simplifies how to test the service.
 
-I have added all the logic on how to validate the answers for each question, and how to reject or not the consultation
-for the medication in the JSON, keeping the actual code as agnostic as possible to any product.
+I have added all the logic on how to validate the answers for each question, and how to reject or not the
+consultation for the medication in the JSON, keeping the actual code as agnostic as possible to any product.
 
 When validating the answers, I have separated the logic there in two parts:
 1. Validate if all the questions have been answered with valid answers.
    - All mandatory questions are answered
    - Questions with a list of options to choose from are answered with values from that list
    - Question expecting numbers get numbers as their answers
-2. Then, validate the answers to asses if the consultation rejects the customer or not
+2. Then, validate the answers to assess if the consultation rejects the customer or not
 
 Doing it this way we make sure all questions are answered properly before making any medical assessment.
 
@@ -50,7 +50,7 @@ curl -X 'GET' \
 To test the POST endpoint, you need to build a request body with the answers.
 
 For each answer, you need to provide
-the `questionId`, which is included in the response from the GET endpoint to fetch the questions.
+the `questionId`, which is included in the response from the call to the GET endpoint to fetch the questions.
 I could have included the question texts instead of question ids here, so building the request would be easier
 to read and test, but that is more likely to lead to errors (typos, etc.) and using ids instead of question texts
 is the approach the real application would use.
@@ -85,7 +85,7 @@ For a set of questions like
 ]
 ```
 
-The CURL reqest for the POST endpoint would be
+The CURL request for the POST endpoint would be
 ```
 curl -X 'POST' \
   'http://localhost:8084/med-express/consultation/submit-consultation-answers' \

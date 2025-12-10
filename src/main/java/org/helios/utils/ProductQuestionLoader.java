@@ -29,7 +29,7 @@ public class ProductQuestionLoader {
 
     private void validateQuestions(Collection<ConsultationQuestion> questions) {
         // We could rely on javax validation for some of the checks we do here (question not being null),
-        // but not for some of the other checks (lowerLimit only provided only for question of numeric type),
+        // but not for some of the other checks (lowerLimit only provided for question of numeric type),
         // So we just have all the validation rules here
         Set<String> questionIds = new HashSet<>();
         for (ConsultationQuestion question: questions) {

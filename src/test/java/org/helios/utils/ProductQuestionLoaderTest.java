@@ -11,7 +11,7 @@ import java.util.Collection;
 
 public class ProductQuestionLoaderTest {
 
-    private ProductQuestionLoader productQuestionLoader = new ProductQuestionLoader();
+    private final ProductQuestionLoader productQuestionLoader = new ProductQuestionLoader();
 
     @Test
     public void loadEmptyFile() throws IOException {
